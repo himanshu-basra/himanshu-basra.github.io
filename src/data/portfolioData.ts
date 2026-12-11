@@ -1,0 +1,345 @@
+import headshotImg from '../assets/headshot.jpg';
+import type { PortfolioData } from '../types/portfolio';
+
+export const PORTFOLIO_DATA: PortfolioData = {
+  profile: {
+    name: 'Himanshu Basra',
+    initials: 'HB',
+    avatarSrc: headshotImg,
+    avatarAlt: 'Himanshu Basra headshot',
+    headline: 'Computer Science student & full-stack developer building reliable, real-time software.',
+    bio: 'B.Sc. Computer Science student in the University of Calgary Science Co-op Program. Experienced in designing full-stack web applications, low-latency WebSocket architectures, relational data models, and collaborative team workflows.',
+    location: 'Calgary, AB',
+    phone: '(403) 371-4980',
+    phoneHref: 'tel:+14033714980',
+    email: 'himanshu.basra@ucalgary.ca',
+    linkedinLabel: 'ca.linkedin.com/in/himanshu-basra',
+    linkedinUrl: 'https://ca.linkedin.com/in/himanshu-basra',
+    resumeUrl: '/resume.pdf',
+    availability: 'Science Co-op Program · Returning to full-time studies after 2027 work term',
+  },
+  navbar: {
+    links: [
+      { label: 'Overview', href: '#overview' },
+      { label: 'Projects', href: '#projects' },
+      { label: 'Skills', href: '#skills' },
+      { label: 'Experience', href: '#experience' },
+      { label: 'Education', href: '#education' },
+      { label: 'Beyond Code', href: '#beyond-code' },
+      { label: 'Contact', href: '#contact' },
+    ],
+    resumeLabel: 'Resume',
+    ctaLabel: 'Get in touch',
+  },
+  splashHero: {
+    eyebrowName: 'HIMANSHU BASRA',
+    greeting: "Hey, 👋 I'm a Full-Stack Developer",
+    displayName: 'HIMANSHU BASRA',
+    summary:
+      'University of Calgary Computer Science student building full-stack web apps, low-latency WebSocket architectures, and clean cloud-ready software from end to end.',
+    scrollLabel: 'SCROLL',
+    scrollTargetId: 'overview',
+    menuButtonLabel: 'Menu',
+    menuLinks: [
+      { label: 'Overview', href: '#overview' },
+      { label: 'Projects', href: '#projects' },
+      { label: 'Skills', href: '#skills' },
+      { label: 'Experience', href: '#experience' },
+      { label: 'Education', href: '#education' },
+      { label: 'Beyond Code', href: '#beyond-code' },
+      { label: 'Contact', href: '#contact' },
+    ],
+    links: [
+      {
+        label: 'LinkedIn',
+        href: 'https://ca.linkedin.com/in/himanshu-basra',
+        external: true,
+      },
+      {
+        label: 'Resume',
+        href: '/resume.pdf',
+        external: true,
+      },
+    ],
+  },
+  hero: {
+    statusPill: 'University of Calgary · B.Sc. Computer Science',
+    primaryCtaLabel: 'View Projects',
+    primaryCtaHref: '#projects',
+    copySuccessLabel: 'Email copied',
+    linkedinButtonLabel: 'LinkedIn',
+    summary: {
+      panelLabel: 'profile.summary',
+      timeframe: '2023 – Present',
+      roleSubtitle: 'Full-Stack Developer & CS Student',
+      programBadge: 'Science Co-op · UCalgary',
+      programValue: 'B.Sc. Computer Science',
+      primaryStack: 'React · TypeScript · Spring Boot · Django · PostgreSQL',
+      focusKey: 'focus',
+      focusText: 'Full-Stack APIs, Real-Time Sync, Cloud & Data Systems',
+    },
+  },
+  projects: {
+    header: {
+      eyebrow: '01 / Projects',
+      title: 'Selected Engineering Work',
+      subtitle:
+        'Full-stack systems, low-latency synchronization, and team software built across coursework and independent projects.',
+    },
+    filterTabs: ['All', 'React', 'Spring Boot', 'Django', 'Java', 'PostgreSQL', 'Redis'],
+    items: [
+      {
+        id: 'collab-workspace',
+        title: 'Collab Workspace',
+        subtitle: 'Real-Time Task & Code Collaboration Hub',
+        highlightBadge: 'WebSocket + Redis Sync',
+        summary:
+          'A multi-user collaborative workspace enabling synchronized board management and simultaneous co-editing sessions.',
+        bullets: [
+          'Built a full-stack real-time task and code collaboration hub using Spring Boot 3, React, and Tailwind CSS, enabling multiple users to manage boards and co-edit sessions simultaneously.',
+          'Engineered low-latency bi-directional state synchronization with Spring WebSocket (STOMP over SockJS) and Redis, broadcasting live task updates and workspace events across active sessions.',
+          'Secured HTTP endpoints and WebSocket handshakes via stateless Spring Security and JWT, enforcing role-based permissions across multi-member workspaces.',
+          'Designed relational persistence in PostgreSQL (Spring Data JPA) paired with Redis caching to maintain transactional consistency while reducing read latency on frequent workspace queries.',
+        ],
+        stack: [
+          'Spring Boot',
+          'React',
+          'Tailwind CSS',
+          'WebSocket (STOMP)',
+          'Redis',
+          'PostgreSQL',
+          'Spring Security',
+          'JWT',
+          'Java',
+        ],
+        architectureNote: 'Stateless JWT handshake + Redis-backed pub/sub & cache + PostgreSQL JPA',
+      },
+      {
+        id: 'yufest',
+        title: 'YuFest',
+        subtitle: 'Mobile-First Festival & Convention Navigation App',
+        highlightBadge: 'Interactive Map + Conflict Detection',
+        summary:
+          'A mobile-friendly festival and convention companion web app featuring live schedules, interactive venue maps, exhibitor directories, and a conflict-aware personal planner.',
+        bullets: [
+          'Built a mobile-first festival and convention navigation web application using React, Vite, JavaScript/JSX, and CSS Modules for streamlined on-site attendee wayfinding.',
+          'Engineered an interactive venue map, exhibitor booth directory, and amenity locator to help attendees discover stages, booths, and facilities quickly.',
+          'Implemented a personal schedule planner with real-time time-conflict detection, alerting users when saved sessions or performances overlap.',
+          'Designed responsive, high-contrast touch interfaces grounded in Human-Computer Interaction (HCI) usability principles for one-handed mobile use.',
+        ],
+        stack: ['React', 'Vite', 'JavaScript', 'CSS Modules', 'HCI / UX'],
+        architectureNote:
+          'Component-driven React/Vite SPA + client-side schedule conflict detection + interactive venue map',
+      },
+      {
+        id: 'habit-monitoring',
+        title: 'Habit Monitoring & Management Application',
+        subtitle: 'Full-Stack Habit Tracking Platform',
+        highlightBadge: '40% fewer runtime & edge-case errors',
+        summary:
+          'A modular full-stack web application empowering users to create, update, and track daily habits reliably.',
+        bullets: [
+          'Developed a full-stack application enabling users to create, update, and monitor daily habits using Python, React, Django, and PostgreSQL.',
+          'Unit-tested core application logic to validate user requirements, reducing runtime and edge-case errors by 40%.',
+          'Applied sound engineering principles and modular code architecture to streamline feature scalability.',
+        ],
+        stack: ['Python', 'Django', 'React', 'PostgreSQL', 'Unit Testing', 'REST APIs'],
+        architectureNote: 'Modular Django backend + React UI + PostgreSQL persistence + unit-tested core',
+      },
+      {
+        id: 'multiplayer-gaming',
+        title: 'Online Multiplayer Gaming Platform',
+        subtitle: 'Multi-Game 2-Player Networked Platform',
+        highlightBadge: 'Led 25-developer team',
+        summary:
+          'A multi-game online platform featuring head-to-head 2-player titles built through coordinated large-team collaboration.',
+        bullets: [
+          'Led a team of 25 developers in developing an online gaming platform with multiple 2-player games using Java and JavaFX.',
+          'Leveraged Git-based workflow for smooth integration with other developers.',
+        ],
+        stack: ['Java', 'JavaFX', 'Git', 'GitHub', 'OOP'],
+        architectureNote: 'Object-oriented game modules + Git branch integration across 25 contributors',
+      },
+    ],
+  },
+  skills: {
+    header: {
+      eyebrow: '02 / Skills',
+      title: 'Technical Toolkit',
+      subtitle:
+        'Languages, cloud and data platforms, frameworks, and software engineering practices. Select a skill to filter matching projects.',
+    },
+    groups: [
+      {
+        id: 'languages',
+        category: 'Languages & Core Tech',
+        items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C++', 'SQL'],
+      },
+      {
+        id: 'cloud-data',
+        category: 'AI, Data & Cloud Platforms',
+        items: ['AWS', 'Databricks', 'PostgreSQL', 'Redis', 'Generative LLMs'],
+      },
+      {
+        id: 'frameworks',
+        category: 'Frameworks & Tools',
+        items: ['React', 'Django', 'Spring Boot', 'Git', 'GitHub', 'Docker', 'Kubernetes'],
+      },
+      {
+        id: 'concepts',
+        category: 'Engineering Concepts',
+        items: [
+          'Object-Oriented Programming (OOP)',
+          'Full-Stack Development',
+          'APIs',
+          'End-to-End Product Delivery',
+          'Code Reviews',
+          'Agile Methodologies',
+        ],
+      },
+    ],
+  },
+  experience: {
+    header: {
+      eyebrow: '03 / Experience',
+      title: 'Work Experience',
+    },
+    items: [
+      {
+        role: 'Associate Manager',
+        company: 'Petro-Canada',
+        period: 'September 2023 – August 2026',
+        location: 'Calgary, AB',
+        bullets: [
+          'Handled monthly inventory logs and day-to-day paperwork and operations.',
+          'Supported daily sales targets by resolving customer issues and maintaining efficient checkout operations.',
+        ],
+      },
+    ],
+  },
+  education: {
+    header: {
+      eyebrow: '04 / Education',
+      title: 'Academic Background',
+    },
+    item: {
+      degree: 'Bachelor of Science, Computer Science',
+      institution: 'University of Calgary',
+      location: 'Calgary, Alberta',
+      period: 'September 2023 – Present',
+      programNote:
+        'Enrolled in the Science Co-op Program (returning to full-time studies after 2027 work term)',
+      courseworkLabel: 'Relevant Coursework',
+      coursework: [
+        'Operating Systems',
+        'Computer Networks',
+        'Data Structures & Algorithms',
+        'Database Management',
+      ],
+    },
+  },
+  beyondCode: {
+    header: {
+      eyebrow: '05 / Beyond Code',
+      title: 'Beyond Code',
+      subtitle: 'A quick snapshot of what keeps me energized—and the things I try to avoid.',
+    },
+    likesMeta: {
+      title: 'Likes',
+      subtitle: 'Things I gravitate toward',
+    },
+    dislikesMeta: {
+      title: 'Dislikes',
+      subtitle: 'Things I try to avoid',
+    },
+    likes: [
+      {
+        title: 'FC Barcelona & Football',
+        tag: 'Sports',
+        note: 'Big Barça fan—love following the club and watching top-flight football.',
+      },
+      {
+        title: 'Football Tactics & Match Analysis',
+        tag: 'Analysis',
+        note: 'Breaking down team shapes, pressing triggers, and how a side controls a match.',
+      },
+      {
+        title: 'Competitive Trivia',
+        tag: 'Trivia',
+        note: 'A huge sucker for trivia games and obscure facts—always playing to win.',
+      },
+      {
+        title: 'Chess (Always Learning)',
+        tag: 'Strategy',
+        note: 'Not the greatest at it yet, but I love spotting new tactics and improving every game.',
+      },
+      {
+        title: 'Coffee & Caffeine',
+        tag: 'Fuel',
+        note: 'Go-to fuel for coding sessions, matchdays, and getting through busy days.',
+      },
+      {
+        title: 'Music',
+        tag: 'Audio',
+        note: 'Pretty much always have a playlist or track queued up while working or unwinding.',
+      },
+      {
+        title: 'Occasional Doomscrolling',
+        tag: 'Downtime',
+        note: 'Some days call for shutting the brain off and falling down a rabbit hole.',
+      },
+    ],
+    dislikes: [
+      {
+        title: 'Writing unit tests',
+        tag: 'Dev',
+        note: 'Necessary for reliable code, still my least favorite part of the build.',
+      },
+      {
+        title: 'Posting on Instagram',
+        tag: 'Social',
+        note: 'Prefer keeping things low-key over curating a feed.',
+      },
+      {
+        title: 'Being one-dimensional',
+        tag: 'Mindset',
+        note: 'Life is better with range across tech, sports, trivia, and curiosity.',
+      },
+      {
+        title: 'Full-sugar drinks',
+        tag: 'Drinks',
+        note: 'Give me coffee or zero-sugar options over syrupy sodas.',
+      },
+      {
+        title: 'Messing up 8 hours of sleep',
+        tag: 'Health',
+        note: 'Nothing throws off focus faster than cutting sleep short.',
+      },
+      {
+        title: 'The Apple ecosystem',
+        tag: 'Tech',
+        note: 'Not a fan of walled gardens and hardware lock-in.',
+      },
+      {
+        title: 'Dice-based games',
+        tag: 'Games',
+        note: 'Give me skill and strategy over pure luck any day.',
+      },
+    ],
+  },
+  contact: {
+    header: {
+      eyebrow: '06 / Contact',
+      title: "Let's connect",
+    },
+    description:
+      'Open to software engineering co-op opportunities, technical collaborations, and full-stack product builds. Reach out directly via email or LinkedIn.',
+    emailCtaLabel: 'Send an Email',
+    copyCtaLabel: 'Copy Email',
+    copiedCtaLabel: 'Copied address',
+  },
+  footer: {
+    builtWithText: 'Built with React, TypeScript & Tailwind CSS.',
+    backToTopLabel: 'Back to top ↑',
+  },
+};
