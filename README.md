@@ -1,5 +1,7 @@
 # Himanshu Basra — Personal Portfolio
 
+**Live site:** https://himanshu-basra.github.io
+
 A single-page personal portfolio built with React, TypeScript, Vite and Tailwind CSS. It opens on a full-viewport (`100vh`) editorial poster splash hero and is styled throughout in a deep charcoal (`#1c1e1d`) and mint (`#7ef29d`) palette.
 
 All site content lives in one typed data file, `src/data/portfolioData.ts`. All colours, fonts and radii come from a `ThemeTokens` object that is converted to CSS custom properties at runtime.
@@ -67,8 +69,8 @@ All site content lives in one typed data file, `src/data/portfolioData.ts`. All 
 **Prerequisites:** Node.js 18 or newer, and npm.
 
 ```bash
-git clone https://github.com/HBasra1428/himanshu-basra-portfolio.git
-cd himanshu-basra-portfolio
+git clone https://github.com/himanshu-basra/himanshu-basra.github.io.git
+cd himanshu-basra.github.io
 npm install
 npm run dev
 ```
