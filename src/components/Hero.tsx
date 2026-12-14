@@ -29,15 +29,14 @@ export function Hero() {
               <span>{hero.statusPill}</span>
             </div>
 
-            <h1 className="mt-6 text-4xl font-bold tracking-tight text-[var(--t-canvas-text-primary)] sm:text-5xl lg:text-6xl">
-              {profile.name}
-            </h1>
+            {/* Statement in place of a repeat of the name (the splash already shows it). */}
+            <h2 className="mt-6 max-w-2xl text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-[var(--t-canvas-text-primary)] [font-stretch:112%] sm:text-4xl lg:text-[2.75rem]">
+              {profile.headline.lead}
+              <span className="text-[var(--t-canvas-accent)]">{profile.headline.highlight}</span>
+              {profile.headline.tail}
+            </h2>
 
-            <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-[var(--t-canvas-text-secondary)] sm:text-xl">
-              {profile.headline}
-            </p>
-
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--t-canvas-text-muted)] sm:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--t-canvas-text-muted)] sm:text-base">
               {profile.bio}
             </p>
 

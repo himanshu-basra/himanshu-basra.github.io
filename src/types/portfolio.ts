@@ -22,7 +22,12 @@ export interface ProfileData {
   initials: string;
   avatarSrc: string;
   avatarAlt: string;
-  headline: string;
+  /** Overview statement, read as lead + highlight + tail; the highlight renders in the accent color. */
+  headline: {
+    lead: string;
+    highlight: string;
+    tail: string;
+  };
   bio: string;
   location: string;
   phone: string;

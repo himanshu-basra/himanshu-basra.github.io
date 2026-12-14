@@ -7,7 +7,11 @@ export const PORTFOLIO_DATA: PortfolioData = {
     initials: 'HB',
     avatarSrc: headshotImg,
     avatarAlt: 'Himanshu Basra headshot',
-    headline: 'Computer Science student & full-stack developer building reliable, real-time software.',
+    headline: {
+      lead: 'I build full-stack web apps that stay in ',
+      highlight: 'real-time sync',
+      tail: ', from the database to the browser.',
+    },
     bio: 'B.Sc. Computer Science student in the University of Calgary Science Co-op Program. Experienced in designing full-stack web applications, low-latency WebSocket architectures, relational data models, and collaborative team workflows.',
     location: 'Calgary, AB',
     phone: '(403) 371-4980',
