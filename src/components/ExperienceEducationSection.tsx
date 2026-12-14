@@ -12,7 +12,7 @@ export function ExperienceEducationSection() {
             <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
               {experience.header.eyebrow}
             </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--t-canvas-text-primary)]">
+            <h2 className="mt-3 font-wide text-2xl text-[var(--t-canvas-text-primary)] sm:text-3xl">
               {experience.header.title}
             </h2>
 
@@ -61,7 +61,7 @@ export function ExperienceEducationSection() {
             <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
               {education.header.eyebrow}
             </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--t-canvas-text-primary)]">
+            <h2 className="mt-3 font-wide text-2xl text-[var(--t-canvas-text-primary)] sm:text-3xl">
               {education.header.title}
             </h2>
 

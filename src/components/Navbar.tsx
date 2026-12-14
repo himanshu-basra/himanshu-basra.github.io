@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { FileText, Menu, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { usePresence } from '../hooks/usePresence';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileMenu = usePresence(mobileOpen, 300);
   const { profile, navbar } = PORTFOLIO_DATA;
 
   return (
@@ -62,41 +64,50 @@ export function Navbar() {
         </button>
       </div>
 
-      {mobileOpen && (
-        <div className="border-t border-[var(--t-canvas-control-border)] bg-[var(--t-bg-navbar-mobile)] px-6 py-4 md:hidden">
-          <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
-            {navbar.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-md px-2 py-1.5 text-sm text-[var(--t-canvas-text-secondary)] transition-colors hover:bg-[var(--t-canvas-control-bg)] hover:text-[var(--t-canvas-text-primary)]"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="mt-1 flex flex-wrap items-center gap-2.5">
-              <a
-                href={profile.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center gap-1.5 rounded-[var(--t-radius-control)] border border-[var(--t-canvas-control-border)] bg-[var(--t-canvas-control-bg)] px-3.5 py-2 text-xs font-medium text-[var(--t-canvas-text-secondary)]"
-              >
-                <FileText className="h-3.5 w-3.5 text-[var(--t-canvas-accent)]" />
-                <span>{navbar.resumeLabel}</span>
-              </a>
-              <a
-                href={profile.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex w-fit rounded-[var(--t-radius-control)] bg-[var(--t-canvas-cta-bg)] px-3.5 py-2 text-xs font-medium text-[var(--t-canvas-cta-text)] transition-colors hover:bg-[var(--t-canvas-cta-bg-hover)]"
-              >
-                {navbar.ctaLabel}
-              </a>
+      {/* Mobile menu: slides open (0fr → 1fr grid row) and fades in; reverses on close. */}
+      {mobileMenu.mounted && (
+        <div
+          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none md:hidden ${
+            mobileMenu.visible ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+          }`}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div className="border-t border-[var(--t-canvas-control-border)] bg-[var(--t-bg-navbar-mobile)] px-6 py-4">
+              <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
+                {navbar.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-md px-2 py-1.5 text-sm text-[var(--t-canvas-text-secondary)] transition-colors hover:bg-[var(--t-canvas-control-bg)] hover:text-[var(--t-canvas-text-primary)]"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+                <div className="mt-1 flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={profile.resumeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex items-center gap-1.5 rounded-[var(--t-radius-control)] border border-[var(--t-canvas-control-border)] bg-[var(--t-canvas-control-bg)] px-3.5 py-2 text-xs font-medium text-[var(--t-canvas-text-secondary)]"
+                  >
+                    <FileText className="h-3.5 w-3.5 text-[var(--t-canvas-accent)]" />
+                    <span>{navbar.resumeLabel}</span>
+                  </a>
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex w-fit rounded-[var(--t-radius-control)] bg-[var(--t-canvas-cta-bg)] px-3.5 py-2 text-xs font-medium text-[var(--t-canvas-cta-text)] transition-colors hover:bg-[var(--t-canvas-cta-bg-hover)]"
+                  >
+                    {navbar.ctaLabel}
+                  </a>
+                </div>
+              </nav>
             </div>
-          </nav>
+          </div>
         </div>
       )}
     </header>

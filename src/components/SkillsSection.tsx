@@ -1,86 +1,93 @@
-import { Code2, Cloud, Cpu, Wrench } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import type { SkillCategoryId } from '../types/portfolio';
+import { skillHasProjects } from '../utils/skillMatch';
 
 interface SkillsSectionProps {
   selectedSkill: string | null;
   onSelectSkill: (skill: string | null) => void;
 }
 
-const CATEGORY_ICONS: Record<SkillCategoryId, typeof Code2> = {
-  languages: Code2,
-  'cloud-data': Cloud,
-  frameworks: Wrench,
-  concepts: Cpu,
-};
+// Every skill reads at full strength; the only difference is that skills used in a
+// listed project get a mint dot + mint outline and can be clicked to filter projects.
+const CHIP_BASE = 'inline-flex items-center gap-1.5 border px-2.5 py-1 text-xs font-medium';
+const LINKED_CHIP = `${CHIP_BASE} border-[var(--t-canvas-accent-border)] bg-[var(--t-canvas-control-bg)] text-[var(--t-canvas-text-primary)] transition-colors hover:border-[var(--t-canvas-accent)] hover:bg-[var(--t-canvas-accent-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--t-canvas-accent)]`;
+const SELECTED_CHIP = `${CHIP_BASE} border-[var(--t-canvas-cta-bg)] bg-[var(--t-canvas-cta-bg)] text-[var(--t-canvas-cta-text)]`;
+const UNLINKED_CHIP = `${CHIP_BASE} border-[var(--t-canvas-control-border)] bg-[var(--t-canvas-control-bg)] text-[var(--t-canvas-text-primary)]`;
+
+function ProjectDot({ onFill }: { onFill: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`h-1.5 w-1.5 shrink-0 rounded-full ${onFill ? 'bg-current' : 'bg-[var(--t-canvas-accent)]'}`}
+    />
+  );
+}
 
 export function SkillsSection({ selectedSkill, onSelectSkill }: SkillsSectionProps) {
-  const { header, groups } = PORTFOLIO_DATA.skills;
+  const { header, legend, groups } = PORTFOLIO_DATA.skills;
+
   const handleSkillClick = (skill: string) => {
     const nextSkill = selectedSkill === skill ? null : skill;
     onSelectSkill(nextSkill);
     if (nextSkill) {
-      const projectsEl = document.getElementById('projects');
-      projectsEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
   return (
     <section id="skills" className="border-t border-[var(--t-border-divider)] py-20">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
               {header.eyebrow}
             </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--t-canvas-text-primary)] sm:text-3xl">
+            <h2 className="mt-3 font-wide text-3xl text-[var(--t-canvas-text-primary)] sm:text-4xl lg:text-5xl">
               {header.title}
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--t-canvas-text-muted)]">
               {header.subtitle}
             </p>
           </div>
+
+          <p className="flex shrink-0 items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--t-canvas-text-muted)]">
+            <ProjectDot onFill={false} />
+            {legend}
+          </p>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {groups.map((group) => {
-            const Icon = CATEGORY_ICONS[group.id];
-            return (
-              <div
-                key={group.id}
-                className="theme-surface rounded-[var(--t-radius-card)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-surface)] p-6 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)]"
-              >
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-[var(--t-radius-control)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-subtle)] text-[var(--t-accent)]">
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <h3 className="text-base font-semibold text-[var(--t-text-primary)]">
-                    {group.category}
-                  </h3>
-                </div>
+        {/* Ruled grid: heavy top rule, hairlines between cells (the 1px gap shows the grid's bg),
+            boxed in at md+ where cells sit side by side. */}
+        <div className="mt-10 grid gap-px border-t-2 border-b border-t-[var(--t-canvas-accent)] border-b-[var(--t-border-divider)] bg-[var(--t-border-divider)] md:grid-cols-2 md:border-x md:border-x-[var(--t-border-divider)] lg:grid-cols-4">
+          {groups.map((group, index) => (
+            <div key={group.id} className="bg-[var(--t-bg-canvas)] py-6 md:px-6">
+              <h3 className="flex items-baseline gap-3 font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
+                <span className="text-[var(--t-canvas-text-dim)]">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                {group.category}
+              </h3>
 
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {group.items.map((item) => {
-                    const isSelected = selectedSkill === item;
-                    return (
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li key={item}>
+                    {skillHasProjects(item) ? (
                       <button
-                        key={item}
                         type="button"
                         onClick={() => handleSkillClick(item)}
-                        className={`rounded-[var(--t-radius-control)] border px-3 py-1.5 text-xs font-medium transition-colors ${
-                          isSelected
-                            ? 'border-[var(--t-accent)] bg-[var(--t-cta-bg)] text-[var(--t-cta-text)]'
-                            : 'border-[var(--t-border-subtle)] bg-[var(--t-bg-subtle)] text-[var(--t-text-secondary)] hover:border-[var(--t-border-strong)] hover:text-[var(--t-text-primary)]'
-                        }`}
+                        aria-pressed={selectedSkill === item}
+                        className={selectedSkill === item ? SELECTED_CHIP : LINKED_CHIP}
                       >
+                        <ProjectDot onFill={selectedSkill === item} />
                         {item}
                       </button>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
+                    ) : (
+                      <span className={UNLINKED_CHIP}>{item}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -79,7 +79,11 @@ export interface SkillGroup {
 
 export interface SkillsSectionData {
   header: SectionHeader;
+  /** Key shown beside the heading, explaining the mint dot on project-linked skills. */
+  legend: string;
   groups: SkillGroup[];
+  /** Extra terms a skill also matches when filtering projects, e.g. SQL → PostgreSQL. */
+  matchAliases: Record<string, string[]>;
 }
 
 export interface ExperienceItem {
