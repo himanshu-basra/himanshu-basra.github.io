@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, Check, ChevronsLeftRight, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { usePresence } from '../hooks/usePresence';
+import { CursorCrosshair } from './CursorCrosshair';
 
 // Splash-specific centred glow (stronger than the page-wide --t-spotlight).
 const SPLASH_GLOW =
@@ -9,6 +11,7 @@ const SPLASH_GLOW =
 export function SplashHero() {
   const { profile, hero, splashHero } = PORTFOLIO_DATA;
   const [menuOpen, setMenuOpen] = useState(false);
+  const menu = usePresence(menuOpen, 500);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -47,7 +50,7 @@ export function SplashHero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-screen flex-col overflow-hidden bg-[var(--t-bg-canvas)] font-sans text-[var(--t-canvas-text-primary)]"
+      className="group relative flex min-h-screen flex-col overflow-hidden bg-[var(--t-bg-canvas)] bg-blueprint font-sans text-[var(--t-canvas-text-primary)]"
     >
       <div
         aria-hidden="true"
@@ -55,9 +58,11 @@ export function SplashHero() {
         style={{ background: SPLASH_GLOW }}
       />
 
+      <CursorCrosshair />
+
       <div className="relative flex flex-1 flex-col justify-between gap-10 px-6 py-6 sm:py-8 sm:pl-10 sm:pr-20">
         {/* Top row */}
-        <div className="flex items-start justify-between gap-4">
+        <div className="rise rise-d1 flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[var(--t-canvas-text-muted)]">
               {splashHero.eyebrowName}
@@ -81,14 +86,14 @@ export function SplashHero() {
 
         {/* Centre display name */}
         <h1
-          className="w-full font-bold uppercase leading-[0.85] tracking-[-0.04em] text-[var(--t-canvas-accent)]"
+          className="rise rise-d2 w-full font-black uppercase leading-[0.84] tracking-[-0.045em] text-[var(--t-canvas-accent)] [font-stretch:125%]"
           style={{ fontSize: 'clamp(2.75rem, 9.5vw, 9.5rem)' }}
         >
           {splashHero.displayName}
         </h1>
 
         {/* Bottom row */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-end">
+        <div className="rise rise-d3 grid grid-cols-1 gap-8 md:grid-cols-2 md:items-end">
           <dl className="space-y-2 text-sm">
             <div className="flex items-baseline gap-3">
               <dt className="w-3 font-mono text-xs text-[var(--t-canvas-text-dim)]">E</dt>
@@ -156,7 +161,7 @@ export function SplashHero() {
       </div>
 
       {/* Right-edge scroll rail (sm and up) */}
-      <div className="absolute bottom-24 right-10 top-24 hidden w-px bg-[var(--t-border-subtle)] sm:block">
+      <div className="rise rise-d4 absolute bottom-24 right-10 top-24 hidden w-px bg-[var(--t-border-subtle)] sm:block">
         <button
           type="button"
           onClick={scrollToTarget}
@@ -166,16 +171,25 @@ export function SplashHero() {
         </button>
       </div>
 
-      {/* Navigation overlay */}
-      {menuOpen && (
+      {/* Navigation overlay: wipes down from the top, links rise in one by one;
+          reverses on close. */}
+      {menu.mounted && (
         <div
           id="splash-menu"
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-[60] flex flex-col bg-[var(--t-bg-navbar-mobile)] px-6 py-6 backdrop-blur-md sm:px-10 sm:py-8"
+          className={`fixed inset-0 z-[60] flex flex-col bg-[var(--t-bg-navbar-mobile)] px-6 py-6 backdrop-blur-md transition-[clip-path] ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none sm:px-10 sm:py-8 ${
+            menu.visible
+              ? '[clip-path:inset(0_0_0_0)] duration-[600ms]'
+              : 'pointer-events-none [clip-path:inset(0_0_100%_0)] duration-[500ms]'
+          }`}
         >
-          <div className="flex justify-end">
+          <div
+            className={`flex justify-end transition-opacity duration-300 motion-reduce:transition-none ${
+              menu.visible ? 'opacity-100 delay-300' : 'opacity-0'
+            }`}
+          >
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
@@ -189,7 +203,15 @@ export function SplashHero() {
           <nav className="flex flex-1 items-center" aria-label="Splash navigation">
             <ul className="space-y-2 sm:space-y-3">
               {splashHero.menuLinks.map((link, index) => (
-                <li key={link.href}>
+                <li
+                  key={link.href}
+                  className={`transition-[opacity,transform] ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none ${
+                    menu.visible
+                      ? 'translate-y-0 opacity-100 duration-700'
+                      : 'translate-y-8 opacity-0 duration-200'
+                  }`}
+                  style={{ transitionDelay: menu.visible ? `${250 + index * 70}ms` : '0ms' }}
+                >
                   <a
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
@@ -198,7 +220,9 @@ export function SplashHero() {
                     <span className="font-mono text-xs text-[var(--t-canvas-text-dim)] group-hover:text-[var(--t-canvas-accent)]">
                       {String(index).padStart(2, '0')}
                     </span>
-                    {link.label}
+                    <span className="transition-transform duration-300 ease-out group-hover:translate-x-3 motion-reduce:transition-none">
+                      {link.label}
+                    </span>
                   </a>
                 </li>
               ))}

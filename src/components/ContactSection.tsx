@@ -25,7 +25,7 @@ export function ContactSection() {
               <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-accent)]">
                 {contact.header.eyebrow}
               </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--t-text-primary)] sm:text-3xl">
+              <h2 className="mt-3 font-wide text-3xl text-[var(--t-text-primary)] sm:text-4xl">
                 {contact.header.title}
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--t-text-muted)]">

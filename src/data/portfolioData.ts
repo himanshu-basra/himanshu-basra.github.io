@@ -169,6 +169,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       subtitle:
         'Languages, cloud and data platforms, frameworks, and software engineering practices. Select a skill to filter matching projects.',
     },
+    legend: 'Used in a project · click to filter',
     groups: [
       {
         id: 'languages',
@@ -187,17 +188,13 @@ export const PORTFOLIO_DATA: PortfolioData = {
       },
       {
         id: 'concepts',
-        category: 'Engineering Concepts',
-        items: [
-          'Object-Oriented Programming (OOP)',
-          'Full-Stack Development',
-          'APIs',
-          'End-to-End Product Delivery',
-          'Code Reviews',
-          'Agile Methodologies',
-        ],
+        category: 'Engineering Practices',
+        items: ['REST APIs', 'WebSocket', 'JWT', 'Caching', 'Unit Testing', 'OOP', 'HCI / UX'],
       },
     ],
+    matchAliases: {
+      SQL: ['PostgreSQL'],
+    },
   },
   experience: {
     header: {

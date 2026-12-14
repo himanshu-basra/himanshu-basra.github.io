@@ -106,8 +106,8 @@ export const CHARCOAL_MINT_THEME: ThemeTokens = {
     transition: 'color 150ms ease, background-color 150ms ease, border-color 150ms ease',
   },
   typography: {
-    fontSans: "'Inter', system-ui, sans-serif",
-    fontMono: "'JetBrains Mono', ui-monospace, monospace",
+    fontSans: "'Archivo', 'Arial Black', system-ui, sans-serif",
+    fontMono: "'IBM Plex Mono', ui-monospace, Consolas, monospace",
   },
   radii: {
     card: '1rem',

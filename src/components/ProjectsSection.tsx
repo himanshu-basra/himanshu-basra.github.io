@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronUp, Layers } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import type { ProjectItem } from '../types/portfolio';
+import { projectMatchesSkill } from '../utils/skillMatch';
 
 interface ProjectsSectionProps {
   selectedSkill: string | null;
@@ -10,11 +11,7 @@ interface ProjectsSectionProps {
 
 function matchesFilter(project: ProjectItem, filter: string): boolean {
   if (filter === 'All') return true;
-  const normalized = filter.toLowerCase();
-  return (
-    project.stack.some((tech) => tech.toLowerCase().includes(normalized)) ||
-    project.bullets.some((bullet) => bullet.toLowerCase().includes(normalized))
-  );
+  return projectMatchesSkill(project, filter);
 }
 
 export function ProjectsSection({ selectedSkill, onClearSkill }: ProjectsSectionProps) {
@@ -40,7 +37,7 @@ export function ProjectsSection({ selectedSkill, onClearSkill }: ProjectsSection
             <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
               {header.eyebrow}
             </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--t-canvas-text-primary)] sm:text-3xl">
+            <h2 className="mt-3 font-wide text-3xl text-[var(--t-canvas-text-primary)] sm:text-4xl lg:text-5xl">
               {header.title}
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--t-canvas-text-muted)]">

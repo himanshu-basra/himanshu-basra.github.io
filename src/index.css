@@ -3,7 +3,7 @@
 @theme inline {
   --font-sans: var(
     --t-font-sans,
-    "Inter",
+    "Archivo",
     ui-sans-serif,
     system-ui,
     -apple-system,
@@ -14,7 +14,7 @@
   );
   --font-mono: var(
     --t-font-mono,
-    "JetBrains Mono",
+    "IBM Plex Mono",
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -82,4 +82,43 @@
 
 .theme-entrance {
   animation: themeFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Blueprint grid for the splash poster; follows the theme accent. */
+.bg-blueprint {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--t-canvas-accent, #7ef29d) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--t-canvas-accent, #7ef29d) 6%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+/* Staggered load-in: each .rise element fades up, delayed by its .rise-dN step. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .rise {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+
+  .rise-d1 { animation-delay: 50ms; }
+  .rise-d2 { animation-delay: 150ms; }
+  .rise-d3 { animation-delay: 280ms; }
+  .rise-d4 { animation-delay: 400ms; }
+}
+
+/* Archivo stretched to its widest, for display headings (matches the splash name). */
+.font-wide {
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
