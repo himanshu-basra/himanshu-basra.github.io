@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, Layers } from 'lucide-react';
+import { ChevronDown, ChevronUp, ExternalLink, Layers } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import type { ProjectItem } from '../types/portfolio';
 import { projectMatchesSkill } from '../utils/skillMatch';
@@ -125,6 +125,22 @@ export function ProjectsSection({ selectedSkill, onClearSkill }: ProjectsSection
                       <p className="mt-1 text-sm font-medium text-[var(--t-text-muted)]">
                         {project.subtitle}
                       </p>
+                      {project.links && (
+                        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                          {project.links.map((link) => (
+                            <a
+                              key={link.href}
+                              href={link.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--t-accent-soft)] underline decoration-[var(--t-accent-border)] underline-offset-4 transition-colors hover:text-[var(--t-accent)] hover:decoration-[var(--t-accent)]"
+                            >
+                              {link.label}
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
                     <button

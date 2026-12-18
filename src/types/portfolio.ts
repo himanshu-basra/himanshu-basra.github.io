@@ -68,6 +68,8 @@ export interface ProjectItem {
   bullets: string[];
   stack: string[];
   architectureNote: string;
+  /** External links shown on the card, e.g. live site and repository. */
+  links?: { label: string; href: string }[];
 }
 
 export interface ProjectsSectionData {
