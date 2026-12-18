@@ -78,7 +78,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       roleSubtitle: 'Full-Stack Developer & CS Student',
       programBadge: 'Science Co-op · UCalgary',
       programValue: 'B.Sc. Computer Science',
-      primaryStack: 'React · TypeScript · Spring Boot · Django · PostgreSQL',
+      primaryStack: 'React · TypeScript · Python · FastAPI · Spring Boot · PostgreSQL',
       focusKey: 'focus',
       focusText: 'Full-Stack APIs, Real-Time Sync, Cloud & Data Systems',
     },
@@ -90,8 +90,29 @@ export const PORTFOLIO_DATA: PortfolioData = {
       subtitle:
         'Full-stack systems, low-latency synchronization, and team software built across coursework and independent projects.',
     },
-    filterTabs: ['All', 'React', 'Spring Boot', 'Django', 'Java', 'PostgreSQL', 'Redis'],
+    filterTabs: ['All', 'React', 'TypeScript', 'Python', 'Spring Boot', 'Django', 'Java', 'PostgreSQL', 'Redis'],
     items: [
+      {
+        id: 'ets-reliability-tracker',
+        title: 'Edmonton Transit Reliability Tracker',
+        subtitle: 'Historical On-Time Performance from Live Transit Data',
+        highlightBadge: '143M updates → 1.08M rows',
+        summary:
+          'Is this Edmonton bus route always late, or just late today? Archives Edmonton Transit’s realtime feed every minute and publishes how each route has actually performed over time.',
+        bullets: [
+          'Built a 24/7 Python collector that polls Edmonton Transit’s GTFS-Realtime feed every 60 seconds, de-duplicates in memory and flushes to Neon PostgreSQL every 15 minutes, recovering unattended from feed outages.',
+          'Stored one row per trip-stop instead of per snapshot, upserting on service date, trip and stop sequence: 143 million stop updates collapsed into 1.08 million stored rows (132×).',
+          'Replaced an API server with precomputed data: GitHub Actions runs a weekly schedule import and a nightly rollup that exports static JSON with JSON Schemas, served beside the React and TypeScript frontend on GitHub Pages at $0/month.',
+          'Handled GTFS service days that run past midnight (up to 28:00) and counted cancelled and missing trips separately so a route that cancels its worst runs can’t look more punctual.',
+        ],
+        stack: ['Python', 'PostgreSQL', 'Neon', 'GitHub Actions', 'React', 'TypeScript', 'Docker', 'GTFS-Realtime'],
+        architectureNote:
+          'Realtime collector → Neon PostgreSQL → nightly GitHub Actions rollup → static JSON API on GitHub Pages',
+        links: [
+          { label: 'Live site', href: 'https://hbasra1428.github.io/ct-reliability-tracker/' },
+          { label: 'GitHub', href: 'https://github.com/HBasra1428/ct-reliability-tracker' },
+        ],
+      },
       {
         id: 'collab-workspace',
         title: 'Collab Workspace',
@@ -117,6 +138,27 @@ export const PORTFOLIO_DATA: PortfolioData = {
           'Java',
         ],
         architectureNote: 'Stateless JWT handshake + Redis-backed pub/sub & cache + PostgreSQL JPA',
+      },
+      {
+        id: 'job-application-tracker',
+        title: 'Job Application Tracker',
+        subtitle: 'Application Pipeline with Email Ingestion',
+        highlightBadge: 'Confidence-Gated Email Updates',
+        summary:
+          'Tracks job applications from saved to offer, keeps a full history of every status change, and turns confirmation, interview and rejection emails into updates without changing anything silently when the parser isn’t sure.',
+        bullets: [
+          'Built a full-stack tracker with FastAPI, SQLAlchemy 2.0 and PostgreSQL behind a React 19 and TypeScript frontend, moving each application through a Saved → Applied → Interview → Offer pipeline with an append-only status history.',
+          'Engineered a rules-based email pipeline that classifies confirmation, interview and rejection emails, fuzzy-matches them to applications with rapidfuzz, and applies updates only at 0.85+ confidence, sending the rest to a review queue.',
+          'Secured accounts with argon2 password hashing and JWT in httpOnly cookies, scoping every query by user and proving cross-user isolation with tests.',
+          'Covered the API, parser and status rules with 101 pytest tests and 6 Playwright end-to-end flows in CI, and deployed the app as a single Docker service on Render with Neon PostgreSQL.',
+        ],
+        stack: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'React', 'TypeScript', 'JWT', 'Docker', 'Playwright'],
+        architectureNote:
+          'React + TanStack Query → FastAPI → PostgreSQL, with a classify → match → score email pipeline and review queue',
+        links: [
+          { label: 'Live demo', href: 'https://job-application-tracker-c5fe.onrender.com' },
+          { label: 'GitHub', href: 'https://github.com/HBasra1428/job-application-tracker' },
+        ],
       },
       {
         id: 'yufest',
@@ -183,17 +225,29 @@ export const PORTFOLIO_DATA: PortfolioData = {
       {
         id: 'cloud-data',
         category: 'AI, Data & Cloud Platforms',
-        items: ['AWS', 'Databricks', 'PostgreSQL', 'Redis', 'Generative LLMs'],
+        items: ['AWS', 'Databricks', 'PostgreSQL', 'Neon', 'Redis', 'Generative LLMs'],
       },
       {
         id: 'frameworks',
         category: 'Frameworks & Tools',
-        items: ['React', 'Django', 'Spring Boot', 'Git', 'GitHub', 'Docker', 'Kubernetes'],
+        items: [
+          'React',
+          'FastAPI',
+          'Django',
+          'Spring Boot',
+          'SQLAlchemy',
+          'Git',
+          'GitHub',
+          'GitHub Actions',
+          'Docker',
+          'Kubernetes',
+          'Playwright',
+        ],
       },
       {
         id: 'concepts',
         category: 'Engineering Practices',
-        items: ['REST APIs', 'WebSocket', 'JWT', 'Caching', 'Unit Testing', 'OOP', 'HCI / UX'],
+        items: ['REST APIs', 'WebSocket', 'JWT', 'Caching', 'Unit Testing', 'CI/CD', 'OOP', 'HCI / UX'],
       },
     ],
     matchAliases: {
