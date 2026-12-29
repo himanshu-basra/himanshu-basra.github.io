@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1c1e1d"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#7ef29d" stroke-opacity="0.35" stroke-width="2"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-1" fill="#7ef29d">HB</text>
+<!-- HB monogram sharing one stem, drawn on a 16-unit grid so it stays sharp at 16px.
+     apple-touch-icon.png is the same mark on a full-bleed square. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <rect width="16" height="16" rx="3" fill="#7ef29d"/>
+  <path fill="#111814" fill-rule="evenodd" d="M2 2h3v5h2V2h5a2 2 0 0 1 2 2v2.5a1.5 1.5 0 0 1-1 1.5a1.5 1.5 0 0 1 1 1.5V12a2 2 0 0 1-2 2H7V9H5v5H2zM10 4v3h2V4zM10 9v3h2V9z"/>
 </svg>
