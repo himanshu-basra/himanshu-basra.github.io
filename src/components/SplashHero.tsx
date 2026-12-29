@@ -50,7 +50,7 @@ export function SplashHero() {
   return (
     <section
       id="top"
-      className="group relative flex min-h-screen flex-col overflow-hidden bg-[var(--t-bg-canvas)] bg-blueprint font-sans text-[var(--t-canvas-text-primary)]"
+      className="group relative flex min-h-screen flex-col overflow-clip bg-[var(--t-bg-canvas)] bg-blueprint font-sans text-[var(--t-canvas-text-primary)]"
     >
       <div
         aria-hidden="true"
@@ -60,7 +60,7 @@ export function SplashHero() {
 
       <CursorCrosshair />
 
-      <div className="relative flex flex-1 flex-col justify-between gap-10 px-6 py-6 sm:py-8 sm:pl-10 sm:pr-20">
+      <div className="scroll-fade-out relative flex flex-1 flex-col justify-between gap-10 px-6 py-6 sm:py-8 sm:pl-10 sm:pr-20">
         {/* Top row */}
         <div className="rise rise-d1 flex items-start justify-between gap-4">
           <div className="min-w-0">
@@ -158,17 +158,17 @@ export function SplashHero() {
             </ul>
           </div>
         </div>
-      </div>
 
-      {/* Right-edge scroll rail (sm and up) */}
-      <div className="rise rise-d4 absolute bottom-24 right-10 top-24 hidden w-px bg-[var(--t-border-subtle)] sm:block">
-        <button
-          type="button"
-          onClick={scrollToTarget}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-180 bg-[var(--t-bg-canvas)] py-3 font-mono text-[11px] tracking-[0.3em] text-[var(--t-canvas-text-muted)] transition-colors [writing-mode:vertical-rl] hover:text-[var(--t-canvas-accent)]"
-        >
-          {splashHero.scrollLabel}
-        </button>
+        {/* Right-edge scroll rail (sm and up) */}
+        <div className="rise rise-d4 absolute bottom-24 right-10 top-24 hidden w-px bg-[var(--t-border-subtle)] sm:block">
+          <button
+            type="button"
+            onClick={scrollToTarget}
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-180 bg-[var(--t-bg-canvas)] py-3 font-mono text-[11px] tracking-[0.3em] text-[var(--t-canvas-text-muted)] transition-colors [writing-mode:vertical-rl] hover:text-[var(--t-canvas-accent)]"
+          >
+            {splashHero.scrollLabel}
+          </button>
+        </div>
       </div>
 
       {/* Navigation overlay: wipes down from the top, links rise in one by one;

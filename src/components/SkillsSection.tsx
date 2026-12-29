@@ -36,7 +36,7 @@ export function SkillsSection({ selectedSkill, onSelectSkill }: SkillsSectionPro
   return (
     <section id="skills" className="border-t border-[var(--t-border-divider)] py-20">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="scroll-fade flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
               {header.eyebrow}
@@ -57,7 +57,7 @@ export function SkillsSection({ selectedSkill, onSelectSkill }: SkillsSectionPro
 
         {/* Ruled grid: heavy top rule, hairlines between cells (the 1px gap shows the grid's bg),
             boxed in at md+ where cells sit side by side. */}
-        <div className="mt-10 grid gap-px border-t-2 border-b border-t-[var(--t-canvas-accent)] border-b-[var(--t-border-divider)] bg-[var(--t-border-divider)] md:grid-cols-2 md:border-x md:border-x-[var(--t-border-divider)] lg:grid-cols-4">
+        <div className="scroll-fade mt-10 grid gap-px border-t-2 border-b border-t-[var(--t-canvas-accent)] border-b-[var(--t-border-divider)] bg-[var(--t-border-divider)] md:grid-cols-2 md:border-x md:border-x-[var(--t-border-divider)] lg:grid-cols-4">
           {groups.map((group, index) => (
             <div key={group.id} className="bg-[var(--t-bg-canvas)] py-6 md:px-6">
               <h3 className="flex items-baseline gap-3 font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">

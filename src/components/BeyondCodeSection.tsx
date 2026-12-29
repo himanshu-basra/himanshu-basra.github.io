@@ -37,7 +37,7 @@ function PreferenceCard({
   const styles = TONE_STYLES[tone];
 
   return (
-    <div className="theme-surface rounded-[var(--t-radius-card)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-surface)] p-6 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)]">
+    <div className="scroll-fade theme-surface rounded-[var(--t-radius-card)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-surface)] p-6 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)]">
       <div className="flex items-center justify-between border-b border-[var(--t-border-divider)] pb-4">
         <div className="flex items-center gap-3">
           <div
@@ -89,7 +89,7 @@ export function BeyondCodeSection() {
   return (
     <section id="beyond-code" className="border-t border-[var(--t-border-divider)] py-20">
       <div className="mx-auto max-w-6xl px-6">
-        <div>
+        <div className="scroll-fade">
           <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
             {header.eyebrow}
           </p>

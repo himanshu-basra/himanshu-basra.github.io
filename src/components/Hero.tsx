@@ -20,7 +20,7 @@ export function Hero() {
     <section id="overview" className="relative border-t border-[var(--t-border-divider)] pt-16 pb-20 sm:pt-24 sm:pb-28">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
+          <div className="scroll-fade lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--t-canvas-control-border)] bg-[var(--t-canvas-control-bg)] px-3 py-1 text-xs text-[var(--t-canvas-text-secondary)]">
               <span
                 className="h-2 w-2 rounded-full bg-[var(--t-canvas-positive)]"
@@ -81,7 +81,7 @@ export function Hero() {
             </div>
           </div>
 
-          <aside className="lg:col-span-5">
+          <aside className="scroll-fade lg:col-span-5">
             <div className="theme-surface rounded-[var(--t-radius-card)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-surface-elevated)] p-6 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)]">
               <div className="flex items-center justify-between border-b border-[var(--t-border-divider)] pb-4">
                 <div className="flex items-center gap-2 font-mono text-xs text-[var(--t-text-muted)]">
