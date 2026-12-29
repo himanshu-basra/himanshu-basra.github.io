@@ -122,3 +122,52 @@
   line-height: 0.95;
   text-transform: uppercase;
 }
+
+/* Scroll-linked reveal: blocks rise, grow and fade in from the bottom of the screen, then
+   shrink and fade out under the navbar. Tied to scroll position, so it reverses on scroll-up.
+   Browsers without scroll timelines just show the content. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes scroll-fade-in {
+      from {
+        opacity: 0;
+        translate: 0 100px;
+        scale: 0.9;
+      }
+    }
+
+    @keyframes scroll-fade-out {
+      to {
+        opacity: 0;
+        translate: 0 -40px;
+        scale: 0.9;
+      }
+    }
+
+    @keyframes splash-fade-out {
+      to {
+        opacity: 0;
+        translate: 0 160px;
+        scale: 0.88;
+      }
+    }
+
+    /* Distances are capped, not percentages of the block, so tall cards stay readable and
+       the contact card can still finish at the end of the page. 4rem is the sticky navbar. */
+    .scroll-fade {
+      /* 1ms is ignored by scroll timelines; left out, the minifier writes 0s, which is not. */
+      animation: scroll-fade-in 1ms linear backwards, scroll-fade-out 1ms ease-in forwards;
+      animation-timeline: view(block 4rem 0px);
+      animation-range:
+        entry 0px entry min(45vh, 360px),
+        exit calc(100% - min(25vh, 200px)) exit 100%;
+    }
+
+    /* Splash only: already on screen at load, so it just recedes as it scrolls away. */
+    .scroll-fade-out {
+      animation: splash-fade-out 1ms linear forwards;
+      animation-timeline: view();
+      animation-range: exit 0% exit 75%;
+    }
+  }
+}

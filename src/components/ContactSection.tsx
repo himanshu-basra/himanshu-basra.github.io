@@ -19,7 +19,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="border-t border-[var(--t-border-divider)] py-20">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="theme-surface rounded-[var(--t-radius-panel)] border border-[var(--t-border-subtle)] bg-[linear-gradient(to_bottom,var(--t-bg-surface-elevated),var(--t-bg-subtle))] p-8 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)] sm:p-10">
+        <div className="scroll-fade theme-surface rounded-[var(--t-radius-panel)] border border-[var(--t-border-subtle)] bg-[linear-gradient(to_bottom,var(--t-bg-surface-elevated),var(--t-bg-subtle))] p-8 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)] sm:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-accent)]">

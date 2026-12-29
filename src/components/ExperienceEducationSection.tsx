@@ -8,19 +8,21 @@ export function ExperienceEducationSection() {
     <section className="border-t border-[var(--t-border-divider)] py-20">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-10 lg:grid-cols-2">
-          <div id="experience">
-            <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
-              {experience.header.eyebrow}
-            </p>
-            <h2 className="mt-3 font-wide text-2xl text-[var(--t-canvas-text-primary)] sm:text-3xl">
-              {experience.header.title}
-            </h2>
+          <div id="experience" className="scroll-mt-20">
+            <div className="scroll-fade">
+              <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
+                {experience.header.eyebrow}
+              </p>
+              <h2 className="mt-3 font-wide text-2xl text-[var(--t-canvas-text-primary)] sm:text-3xl">
+                {experience.header.title}
+              </h2>
+            </div>
 
             <div className="mt-6 space-y-5">
               {experience.items.map((item) => (
                 <article
                   key={`${item.company}-${item.role}`}
-                  className="theme-surface rounded-[var(--t-radius-card)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-surface)] p-6 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)]"
+                  className="scroll-fade theme-surface rounded-[var(--t-radius-card)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-surface)] p-6 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)]"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="flex items-start gap-3">
@@ -57,15 +59,17 @@ export function ExperienceEducationSection() {
             </div>
           </div>
 
-          <div id="education">
-            <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
-              {education.header.eyebrow}
-            </p>
-            <h2 className="mt-3 font-wide text-2xl text-[var(--t-canvas-text-primary)] sm:text-3xl">
-              {education.header.title}
-            </h2>
+          <div id="education" className="scroll-mt-20">
+            <div className="scroll-fade">
+              <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
+                {education.header.eyebrow}
+              </p>
+              <h2 className="mt-3 font-wide text-2xl text-[var(--t-canvas-text-primary)] sm:text-3xl">
+                {education.header.title}
+              </h2>
+            </div>
 
-            <article className="theme-surface mt-6 rounded-[var(--t-radius-card)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-surface)] p-6 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)]">
+            <article className="scroll-fade theme-surface mt-6 rounded-[var(--t-radius-card)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-surface)] p-6 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)]">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--t-radius-control)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-subtle)] text-[var(--t-accent)]">

@@ -32,7 +32,7 @@ export function ProjectsSection({ selectedSkill, onClearSkill }: ProjectsSection
   return (
     <section id="projects" className="border-t border-[var(--t-border-divider)] py-20">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="scroll-fade flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="theme-eyebrow-badge font-mono text-xs uppercase tracking-widest text-[var(--t-canvas-accent)]">
               {header.eyebrow}
@@ -105,7 +105,7 @@ export function ProjectsSection({ selectedSkill, onClearSkill }: ProjectsSection
               return (
                 <article
                   key={project.id}
-                  className="theme-surface group rounded-[var(--t-radius-card)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-surface)] p-6 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)] hover:bg-[var(--t-bg-surface-hover)] sm:p-7"
+                  className="scroll-fade theme-surface group rounded-[var(--t-radius-card)] border border-[var(--t-border-subtle)] bg-[var(--t-bg-surface)] p-6 shadow-[var(--t-card-shadow)] hover:border-[var(--t-border-hover)] hover:bg-[var(--t-bg-surface-hover)] sm:p-7"
                 >
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                     <div>
